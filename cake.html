@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بياناتي الشخصية</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffe6f0, #ffd1e0);
+  }
+
+  h1 {
+    text-align: center;
+    color: #8b0000; /* أحمر غامق */
+    padding: 20px 0;
+  }
+
+  .profile-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: #fff0f5;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+
+  .profile-picture {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .profile-picture img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #8b0000;
+    margin-bottom: 10px;
+  }
+
+  .profile-picture input[type="file"] {
+    cursor: pointer;
+  }
+
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .info-box {
+    background-color: #ffe6f8;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  .info-box h3 {
+    margin: 0 0 5px 0;
+    color: #d63384;
+  }
+
+  .info-box p {
+    margin: 0;
+    color: #8b0000;
+    font-weight: bold;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>بياناتي الشخصية</h1>
+
+<div class="profile-container">
+
+  <div class="profile-picture">
+    <img id="profile-img" src="" alt="صورة شخصية">
+    <input type="file" accept="image/*" onchange="previewProfile(event)">
+  </div>
+
+  <div class="profile-info">
+
+    <div class="info-box">
+      <h3>الاسم الكامل:</h3>
+      <p>الجازي مساعد محمد المحيسن</p>
+    </div>
+
+    <div class="info-box">
+      <h3>الصف الدراسي والعمر:</h3>
+      <p> أول ثانوي101، العمر: 14 سنة</p>
+    </div>
+
+    <div class="info-box">
+      <h3>طموحاتي المستقبلية:</h3>
+      <p>أرغب أن أصبح محامية، طبيبة، مهندسة</p>
+    </div>
+
+    <div class="info-box">
+      <h3>الهوايات والاهتمامات:</h3>
+      <p>الأعمال اليدوية، الرسم، الطبخ</p>
+    </div>
+
+    <div class="info-box">
+      <h3>اللون المفضل:</h3>
+      <p>أحمر غامق</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function previewProfile(event) {
+  const reader = new FileReader();
+  reader.onload = function() {
+    document.getElementById('profile-img').src = reader.result;
+  }
+  if(event.target.files[0]) {
+    reader.readAsDataURL(event.target.files[0]);
+  }
+}
+</script>
+<a href="sun.html">العودة للصفحة الرئيسية</a>
+</body>
+</html>

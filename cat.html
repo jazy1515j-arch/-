@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة الإنجازات</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffe6f0, #ffd1e0);
+  }
+
+  h1 {
+    text-align: center;
+    color: #d63384;
+    padding: 20px 0;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .achievement-box {
+    background-color: #fff0f5;
+    width: 250px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+
+  .achievement-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+  }
+
+  .achievement-box i {
+    font-size: 45px;
+    color: #d63384;
+    margin-bottom: 10px;
+  }
+
+  .achievement-box input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid #d63384;
+    text-align: center;
+  }
+
+  .achievement-box input[type="file"] {
+    margin-bottom: 10px;
+  }
+
+  .achievement-box button {
+    background-color: #d63384;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .achievement-box button:hover {
+    background-color: #a30055;
+  }
+
+  .preview {
+    margin-top: 10px;
+    width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>صفحة الإنجازات</h1>
+
+<div class="container">
+
+  <div class="achievement-box">
+    <i class="fas fa-star"></i>
+    <input type="text" placeholder="عنوان الإنجاز">
+    <input type="file" accept="image/*" onchange="previewImage(event, this)">
+    <img class="preview" src="" alt="">
+    <button>حفظ</button>
+  </div>
+
+  <div class="achievement-box">
+    <i class="fas fa-star"></i>
+    <input type="text" placeholder="عنوان الإنجاز">
+    <input type="file" accept="image/*" onchange="previewImage(event, this)">
+    <img class="preview" src="" alt="">
+    <button>حفظ</button>
+  </div>
+
+  <!-- يمكن نسخ البوكس لإضافة المزيد من الإنجازات -->
+
+</div>
+
+<script>
+function previewImage(event, input) {
+  const reader = new FileReader();
+  const preview = input.parentElement.querySelector('.preview');
+  reader.onload = function(){
+    preview.src = reader.result;
+  }
+  if(input.files[0]){
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+<a href="sun.html"> الذهاب للصفحه الرئيسية</a>
+</body>
+</html>
